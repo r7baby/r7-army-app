@@ -9,15 +9,11 @@
   <meta name="apple-mobile-web-app-title" content="R7 ARMY" />
   <title>R7 ARMY — Guild App</title>
 
-  <!-- Dynamic Inline PWA Manifest injected via JS -->
-<link id="pwa-manifest" rel="manifest" href="/manifest.json" />
-  <!-- Tailwind CSS -->
+  <link id="pwa-manifest" rel="manifest" href="/manifest.json" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-  <!-- Font Awesome -->
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
 
   <script>
@@ -121,7 +117,6 @@
 
     h1, h2, h3, .font-heading { font-family: 'Plus Jakarta Sans', sans-serif; }
 
-    /* Realistic Multi-Layer Frosted Glass */
     .glass-panel {
       background: var(--glass-bg);
       backdrop-filter: blur(var(--blur-amt)) saturate(185%);
@@ -129,9 +124,7 @@
       border: 1px solid var(--glass-border-subtle);
       border-top: 1px solid var(--glass-border);
       border-left: 1px solid var(--glass-border);
-      box-shadow:
-        0 18px 40px -14px rgba(2, 6, 23, 0.18),
-        inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
+      box-shadow: 0 18px 40px -14px rgba(2, 6, 23, 0.18), inset 0 1px 0 0 rgba(255, 255, 255, 0.26);
       transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
     }
 
@@ -163,7 +156,6 @@
       box-shadow: 0 8px 24px -6px var(--accent-glow);
     }
 
-    /* Ambient Floating Gradient Orbs */
     .ambient-orb {
       position: fixed;
       border-radius: 9999px;
@@ -181,33 +173,27 @@
       50% { transform: translate(22px, -18px) scale(1.06) rotate(4deg); }
       100% { transform: translate(-16px, 24px) scale(1.1) rotate(-3deg); }
     }
-
     @keyframes springUp {
       0% { opacity: 0; transform: translateY(22px) scale(0.97); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
     }
-
     @keyframes springPop {
       0% { opacity: 0; transform: scale(0.9); }
       70% { transform: scale(1.025); }
       100% { opacity: 1; transform: scale(1); }
     }
-
     @keyframes floatEmblem {
       0%, 100% { transform: translateY(0px) rotate(0deg); }
       50% { transform: translateY(-5px) rotate(3deg); }
     }
-
     @keyframes shimmerLiquid {
       0% { transform: translateX(-100%); }
       100% { transform: translateX(100%); }
     }
-
     @keyframes pulseInstallGlow {
       0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55); }
       50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0); }
     }
-
     @keyframes slideDownBanner {
       0% { opacity: 0; transform: translateY(-100%) scale(0.94); }
       100% { opacity: 1; transform: translateY(0) scale(1); }
@@ -259,7 +245,6 @@
     }
 
     .text-muted-dyn { color: var(--text-muted); }
-
     ::-webkit-scrollbar { width: 6px; height: 6px; }
     ::-webkit-scrollbar-track { background: transparent; }
     ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.42); border-radius: 9999px; }
@@ -267,7 +252,6 @@
 </head>
 <body class="min-h-screen flex flex-col relative selection:bg-indigo-600 selection:text-white">
 
-  <!-- Ambient Glass Background Orbs -->
   <div class="ambient-orb orb-one"></div>
   <div class="ambient-orb orb-two"></div>
   <div class="ambient-orb orb-three"></div>
@@ -275,9 +259,7 @@
   <!-- LIVE PUSH NOTIFICATION TOP BANNER -->
   <div id="live-push-banner" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[94%] anim-banner">
     <div class="glass-panel rounded-3xl p-4 shadow-2xl border-2 border-amber-400/90 flex items-start gap-3">
-      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-xl shrink-0 shadow-lg">
-        🔔
-      </div>
+      <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-amber-400 to-rose-500 text-white flex items-center justify-center text-xl shrink-0 shadow-lg">🔔</div>
       <div class="flex-1 min-w-0">
         <div class="flex items-center justify-between gap-2">
           <span id="push-banner-sender" class="text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-500">📢 R7 ARMY ALERT</span>
@@ -292,9 +274,7 @@
   <!-- TOAST NOTIFICATIONS -->
   <div id="toast-container" class="fixed bottom-24 right-4 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
 
-  <!-- ========================================================= -->
-  <!-- INSTALL APP ON PHONE MODAL (WITH DOWNLOAD ICON GUIDE)     -->
-  <!-- ========================================================= -->
+  <!-- INSTALL APP MODAL -->
   <div id="install-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-md w-full p-6 shadow-2xl my-8 anim-pop space-y-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3.5">
@@ -325,7 +305,6 @@
           <p class="text-muted-dyn">2. Tap <strong>"Install app"</strong> or <strong>"Add to Home screen"</strong>.</p>
           <p class="text-muted-dyn">3. Tap <strong>Install</strong> — the R7 ARMY icon appears on your phone!</p>
         </div>
-
         <div class="glass-subcard rounded-2xl p-3.5 space-y-1">
           <p class="font-extrabold text-sky-500">🍎 iPhone / iPad (Safari):</p>
           <p class="text-muted-dyn">1. Tap the <strong>Share icon (⬆️)</strong> at the bottom of Safari.</p>
@@ -335,16 +314,12 @@
       </div>
 
       <div class="flex justify-end pt-1">
-        <button onclick="closeInstallModal()" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-          Got It! 👍
-        </button>
+        <button onclick="closeInstallModal()" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">Got It! 👍</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- CONTEXTUAL "HOW IT WORKS" EASY GUIDE MODAL                -->
-  <!-- ========================================================= -->
+  <!-- EASY GUIDE MODAL -->
   <div id="explain-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-md w-full p-6 shadow-2xl my-8 anim-pop space-y-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3.5">
@@ -359,16 +334,12 @@
       </div>
       <div id="explain-body" class="space-y-2.5 text-xs sm:text-sm leading-relaxed"></div>
       <div class="flex justify-end pt-2">
-        <button onclick="closeExplainModal()" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-          Got It! 👍
-        </button>
+        <button onclick="closeExplainModal()" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">Got It! 👍</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- NOTIFICATION SETTINGS & PERMISSION MODAL                  -->
-  <!-- ========================================================= -->
+  <!-- NOTIFICATION SETTINGS MODAL -->
   <div id="notif-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-md w-full p-6 shadow-2xl my-8 anim-pop space-y-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3.5">
@@ -387,14 +358,11 @@
           <p class="text-xs sm:text-sm font-extrabold" id="notif-perm-status-title">📱 Phone Notification Permission</p>
           <p class="text-[11px] text-muted-dyn">Allow alerts even when switching apps</p>
         </div>
-        <button onclick="requestPushPermission()" id="notif-perm-action-btn" class="spring-btn px-4 py-2 rounded-xl accent-btn text-xs font-extrabold shrink-0">
-          🔔 Allow Now
-        </button>
+        <button onclick="requestPushPermission()" id="notif-perm-action-btn" class="spring-btn px-4 py-2 rounded-xl accent-btn text-xs font-extrabold shrink-0">🔔 Allow Now</button>
       </div>
 
       <div class="space-y-2.5">
         <p class="text-[11px] font-extrabold uppercase tracking-wider text-muted-dyn">Notify Me When:</p>
-
         <label class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
           <div>
             <p class="text-xs sm:text-sm font-extrabold">📢 Admin & Co-Admin Notes / Alerts</p>
@@ -402,7 +370,6 @@
           </div>
           <input type="checkbox" id="np-adminBroadcast" onchange="toggleNotifPref('adminBroadcast')" class="w-5 h-5 accent-indigo-600 rounded" />
         </label>
-
         <label class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
           <div>
             <p class="text-xs sm:text-sm font-extrabold">🏷️ Group Chat @Mentions</p>
@@ -410,7 +377,6 @@
           </div>
           <input type="checkbox" id="np-groupMentions" onchange="toggleNotifPref('groupMentions')" class="w-5 h-5 accent-indigo-600 rounded" />
         </label>
-
         <label class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
           <div>
             <p class="text-xs sm:text-sm font-extrabold">💬 Personal Messages (DMs)</p>
@@ -418,7 +384,6 @@
           </div>
           <input type="checkbox" id="np-personalDMs" onchange="toggleNotifPref('personalDMs')" class="w-5 h-5 accent-indigo-600 rounded" />
         </label>
-
         <label class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
           <div>
             <p class="text-xs sm:text-sm font-extrabold">✅ Attendance Marked</p>
@@ -426,7 +391,6 @@
           </div>
           <input type="checkbox" id="np-attendanceMarked" onchange="toggleNotifPref('attendanceMarked')" class="w-5 h-5 accent-indigo-600 rounded" />
         </label>
-
         <label class="glass-subcard rounded-2xl p-3.5 flex items-center justify-between cursor-pointer">
           <div>
             <p class="text-xs sm:text-sm font-extrabold">🏆 Weekly Glory Updates</p>
@@ -437,19 +401,13 @@
       </div>
 
       <div class="flex items-center justify-between gap-2 pt-2 border-t border-slate-400/20">
-        <button onclick="sendTestSelfNotification()" class="spring-btn px-4 py-2.5 rounded-2xl glass-subcard text-xs font-extrabold">
-          🔊 Test Alert Sound
-        </button>
-        <button onclick="closeNotifModal()" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs font-extrabold">
-          Done ✓
-        </button>
+        <button onclick="sendTestSelfNotification()" class="spring-btn px-4 py-2.5 rounded-2xl glass-subcard text-xs font-extrabold">🔊 Test Alert Sound</button>
+        <button onclick="closeNotifModal()" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs font-extrabold">Done ✓</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- FULL CUSTOMIZATION & GUILD SETTINGS DRAWER MODAL          -->
-  <!-- ========================================================= -->
+  <!-- THEME & CUSTOMIZATION MODAL -->
   <div id="theme-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-md w-full p-6 shadow-2xl my-8 anim-pop space-y-5">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3.5">
@@ -468,38 +426,23 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
           <button onclick="setThemePreset('system')" id="theme-btn-system" class="spring-btn p-3 rounded-2xl glass-subcard text-left flex items-center gap-2.5 border-2 border-transparent">
             <span class="text-lg">🖥️</span>
-            <div>
-              <p class="text-xs font-extrabold">System Auto</p>
-              <p class="text-[10px] text-muted-dyn">Matches phone/PC</p>
-            </div>
+            <div><p class="text-xs font-extrabold">System Auto</p><p class="text-[10px] text-muted-dyn">Matches phone/PC</p></div>
           </button>
           <button onclick="setThemePreset('light')" id="theme-btn-light" class="spring-btn p-3 rounded-2xl glass-subcard text-left flex items-center gap-2.5 border-2 border-transparent">
             <span class="text-lg">💎</span>
-            <div>
-              <p class="text-xs font-extrabold">Crystal Frost</p>
-              <p class="text-[10px] text-muted-dyn">Bright frosted light</p>
-            </div>
+            <div><p class="text-xs font-extrabold">Crystal Frost</p><p class="text-[10px] text-muted-dyn">Bright frosted light</p></div>
           </button>
           <button onclick="setThemePreset('dark')" id="theme-btn-dark" class="spring-btn p-3 rounded-2xl glass-subcard text-left flex items-center gap-2.5 border-2 border-transparent">
             <span class="text-lg">🌌</span>
-            <div>
-              <p class="text-xs font-extrabold">Midnight Glass</p>
-              <p class="text-[10px] text-muted-dyn">Sleek dark glass</p>
-            </div>
+            <div><p class="text-xs font-extrabold">Midnight Glass</p><p class="text-[10px] text-muted-dyn">Sleek dark glass</p></div>
           </button>
           <button onclick="setThemePreset('cyber')" id="theme-btn-cyber" class="spring-btn p-3 rounded-2xl glass-subcard text-left flex items-center gap-2.5 border-2 border-transparent">
             <span class="text-lg">⚡</span>
-            <div>
-              <p class="text-xs font-extrabold">Cyber Neon</p>
-              <p class="text-[10px] text-muted-dyn">Esports cyan glow</p>
-            </div>
+            <div><p class="text-xs font-extrabold">Cyber Neon</p><p class="text-[10px] text-muted-dyn">Esports cyan glow</p></div>
           </button>
           <button onclick="setThemePreset('gold')" id="theme-btn-gold" class="spring-btn p-3 rounded-2xl glass-subcard text-left flex items-center gap-2.5 border-2 border-transparent sm:col-span-2">
             <span class="text-lg">👑</span>
-            <div>
-              <p class="text-xs font-extrabold">R7 Royal Gold</p>
-              <p class="text-[10px] text-muted-dyn">Luxury dark gold glass</p>
-            </div>
+            <div><p class="text-xs font-extrabold">R7 Royal Gold</p><p class="text-[10px] text-muted-dyn">Luxury dark gold glass</p></div>
           </button>
         </div>
       </div>
@@ -507,15 +450,14 @@
       <div>
         <label class="block text-xs font-extrabold uppercase tracking-wider text-muted-dyn mb-2">2. Accent Color</label>
         <div class="flex flex-wrap items-center gap-2.5">
-          <button onclick="setAccentColor('#4f46e5')" class="spring-btn w-9 h-9 rounded-full bg-indigo-600" title="Royal Indigo"></button>
-          <button onclick="setAccentColor('#059669')" class="spring-btn w-9 h-9 rounded-full bg-emerald-600" title="Emerald Green"></button>
-          <button onclick="setAccentColor('#0284c7')" class="spring-btn w-9 h-9 rounded-full bg-sky-600" title="Ocean Blue"></button>
-          <button onclick="setAccentColor('#e11d48')" class="spring-btn w-9 h-9 rounded-full bg-rose-600" title="Crimson Rose"></button>
-          <button onclick="setAccentColor('#d97706')" class="spring-btn w-9 h-9 rounded-full bg-amber-600" title="Sunset Amber"></button>
-          <button onclick="setAccentColor('#0891b2')" class="spring-btn w-9 h-9 rounded-full bg-cyan-600" title="Cyber Cyan"></button>
-          <label class="spring-btn w-9 h-9 rounded-full glass-subcard flex items-center justify-center cursor-pointer text-xs font-extrabold" title="Custom Color">
-            🎨
-            <input type="color" id="custom-accent-picker" onchange="setAccentColor(this.value)" class="sr-only" />
+          <button onclick="setAccentColor('#4f46e5')" class="spring-btn w-9 h-9 rounded-full bg-indigo-600"></button>
+          <button onclick="setAccentColor('#059669')" class="spring-btn w-9 h-9 rounded-full bg-emerald-600"></button>
+          <button onclick="setAccentColor('#0284c7')" class="spring-btn w-9 h-9 rounded-full bg-sky-600"></button>
+          <button onclick="setAccentColor('#e11d48')" class="spring-btn w-9 h-9 rounded-full bg-rose-600"></button>
+          <button onclick="setAccentColor('#d97706')" class="spring-btn w-9 h-9 rounded-full bg-amber-600"></button>
+          <button onclick="setAccentColor('#0891b2')" class="spring-btn w-9 h-9 rounded-full bg-cyan-600"></button>
+          <label class="spring-btn w-9 h-9 rounded-full glass-subcard flex items-center justify-center cursor-pointer text-xs font-extrabold">
+            🎨 <input type="color" id="custom-accent-picker" onchange="setAccentColor(this.value)" class="sr-only" />
           </label>
         </div>
       </div>
@@ -529,26 +471,18 @@
       </div>
 
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button onclick="toggleSoundSetting()" id="toggle-sound-btn" class="spring-btn p-3 rounded-2xl glass-subcard text-xs font-extrabold flex items-center justify-center gap-2">
-          🔊 Sound: ON
-        </button>
-        <button onclick="toggleMotionSetting()" id="toggle-motion-btn" class="spring-btn p-3 rounded-2xl glass-subcard text-xs font-extrabold flex items-center justify-center gap-2">
-          ✨ Motion: FULL
-        </button>
+        <button onclick="toggleSoundSetting()" id="toggle-sound-btn" class="spring-btn p-3 rounded-2xl glass-subcard text-xs font-extrabold flex items-center justify-center gap-2">🔊 Sound: ON</button>
+        <button onclick="toggleMotionSetting()" id="toggle-motion-btn" class="spring-btn p-3 rounded-2xl glass-subcard text-xs font-extrabold flex items-center justify-center gap-2">✨ Motion: FULL</button>
       </div>
 
       <div id="theme-session-footer" class="hidden pt-3 border-t border-slate-400/20 flex items-center justify-between gap-2">
         <p id="saved-session-label" class="text-[11px] font-bold text-muted-dyn truncate">🔒 Auto-Login Saved</p>
-        <button onclick="logoutAndCloseTheme()" class="spring-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold shrink-0">
-          🚪 Switch Account / Logout
-        </button>
+        <button onclick="logoutAndCloseTheme()" class="spring-btn px-3.5 py-2 rounded-xl bg-rose-600 text-white text-xs font-extrabold shrink-0">🚪 Switch Account / Logout</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- NEW PERSONAL MESSAGE (DM) PICKER MODAL                    -->
-  <!-- ========================================================= -->
+  <!-- NEW PERSONAL MESSAGE (DM) PICKER MODAL -->
   <div id="new-dm-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-md w-full p-6 shadow-2xl my-8 anim-pop space-y-4">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3.5">
@@ -585,7 +519,7 @@
     </div>
   </div>
 
-  <!-- ADMIN / CO-ADMIN EDIT MEMBER MODAL (FULL EDIT OPTIONS) -->
+  <!-- EDIT MEMBER MODAL -->
   <div id="member-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/65 backdrop-blur-md p-4 overflow-y-auto">
     <div class="glass-panel rounded-3xl max-w-lg w-full p-6 shadow-2xl my-8 anim-pop">
       <div class="flex items-center justify-between border-b border-slate-400/20 pb-3.5 mb-4">
@@ -642,20 +576,15 @@
 
         <div class="flex justify-end gap-2.5 pt-3 border-t border-slate-400/20">
           <button type="button" onclick="closeMemberModal()" class="spring-btn px-4 py-2.5 rounded-2xl glass-subcard text-xs font-extrabold">Cancel</button>
-          <button type="submit" class="spring-btn px-6 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-            💾 Save Player
-          </button>
+          <button type="submit" class="spring-btn px-6 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">💾 Save Player</button>
         </div>
       </form>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- TOP FROSTED GLASS HEADER WITH INSTALL APP DOWNLOAD BUTTON -->
-  <!-- ========================================================= -->
+  <!-- TOP HEADER -->
   <header class="sticky top-0 z-40 glass-panel border-x-0 border-t-0">
     <div class="max-w-5xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2">
-      <!-- Brand -->
       <div class="flex items-center gap-2.5 shrink-0">
         <div class="w-10 h-10 rounded-2xl accent-btn flex items-center justify-center text-lg anim-float">
           <i class="fa-solid fa-crown"></i>
@@ -666,36 +595,30 @@
         </div>
       </div>
 
-      <!-- Right Action Pills -->
       <div class="flex items-center gap-1.5 sm:gap-2">
-        <!-- Prominent Install App Button with Download Symbol -->
         <button onclick="openInstallModal()" id="header-install-btn" title="Download & Install App on Phone"
           class="spring-btn install-pulse px-2.5 sm:px-3.5 py-2 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white text-[11px] sm:text-xs font-extrabold flex items-center gap-1.5 shadow-md">
           <i class="fa-solid fa-download"></i>
           <span>Install App</span>
         </button>
 
-        <!-- Push Notification Settings & Allow Button -->
         <button onclick="openNotifModal()" id="notif-bell-btn" title="Mobile Notifications"
           class="spring-btn px-2.5 sm:px-3 py-2 rounded-2xl glass-subcard text-[11px] sm:text-xs font-extrabold flex items-center gap-1">
           <span id="notif-bell-icon">🔔</span>
           <span id="notif-bell-label" class="hidden md:inline">Alerts</span>
         </button>
 
-        <!-- Customize & Themes Button -->
         <button onclick="openThemeModal()" title="Customize Theme, Color & Blur"
           class="spring-btn px-2.5 sm:px-3 py-2 rounded-2xl glass-subcard text-xs font-extrabold flex items-center gap-1">
           <span>🎨</span>
           <span class="hidden md:inline">Customize</span>
         </button>
 
-        <!-- How It Works Guide Button -->
         <button onclick="openExplain('welcome')" title="How It Works"
           class="spring-btn px-2.5 py-2 rounded-2xl glass-subcard text-xs font-extrabold flex items-center gap-1">
           <span>❓</span>
         </button>
 
-        <!-- Logout Button -->
         <button id="header-logout-btn" onclick="logout()" title="Switch Account / Logout"
           class="hidden spring-btn px-2.5 sm:px-3 py-2 rounded-2xl bg-rose-500/15 hover:bg-rose-500/25 text-rose-500 border border-rose-500/30 text-xs font-extrabold items-center gap-1">
           <i class="fa-solid fa-right-from-bracket"></i>
@@ -705,7 +628,7 @@
     </div>
   </header>
 
-  <!-- Live Guild Announcement Banner (If set by Admin in Customization) -->
+  <!-- Live Guild Announcement Banner -->
   <div id="custom-announcement-strip" class="hidden relative z-30 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-3">
     <div class="glass-panel rounded-2xl px-4 py-2.5 border border-indigo-500/40 flex items-center justify-between gap-2">
       <p id="custom-announcement-text" class="text-xs font-extrabold text-indigo-400 truncate"></p>
@@ -713,7 +636,7 @@
     </div>
   </div>
 
-  <!-- Prominent Allow Notifications Strip -->
+  <!-- Allow Notifications Strip -->
   <div id="allow-notif-strip" class="hidden relative z-30 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-3">
     <div class="glass-panel rounded-2xl p-3 sm:px-4 border border-amber-500/40 flex items-center justify-between gap-3">
       <div class="flex items-center gap-2.5 min-w-0">
@@ -721,22 +644,16 @@
         <p class="text-xs font-extrabold truncate">Turn on mobile alerts for @Mentions, Admin notes, DMs & Attendance!</p>
       </div>
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="requestPushPermission()" class="spring-btn px-3.5 py-1.5 rounded-xl accent-btn text-xs font-extrabold">
-          Allow Alerts
-        </button>
+        <button onclick="requestPushPermission()" class="spring-btn px-3.5 py-1.5 rounded-xl accent-btn text-xs font-extrabold">Allow Alerts</button>
         <button onclick="dismissNotifStrip()" class="px-2 py-1 text-xs font-bold text-muted-dyn">✕</button>
       </div>
     </div>
   </div>
 
-  <!-- ========================================================= -->
-  <!-- MAIN APP CONTAINER                                        -->
-  <!-- ========================================================= -->
+  <!-- MAIN APP CONTAINER -->
   <main class="relative z-10 flex-1 max-w-5xl w-full mx-auto px-4 sm:px-6 pt-5 pb-28">
 
-    <!-- ========================================================= -->
-    <!-- SCREEN 1: LOGIN & REGISTRATION                            -->
-    <!-- ========================================================= -->
+    <!-- SCREEN 1: LOGIN & REGISTRATION -->
     <section id="auth-screen" class="max-w-lg mx-auto space-y-5">
       <div class="text-center anim-spring">
         <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full glass-subcard text-[11px] font-extrabold mb-2">
@@ -747,7 +664,6 @@
       </div>
 
       <div class="glass-panel rounded-3xl p-5 sm:p-8 anim-spring anim-d1">
-        <!-- Role Toggle -->
         <div class="grid grid-cols-2 gap-2 p-1.5 glass-subcard rounded-2xl mb-6">
           <button id="role-pill-member" onclick="switchRoleMode('member')"
             class="spring-btn py-3 px-2 rounded-xl text-xs sm:text-sm font-extrabold flex items-center justify-center gap-1.5 accent-btn">
@@ -759,7 +675,6 @@
           </button>
         </div>
 
-        <!-- MEMBER / CO-ADMIN AUTH -->
         <div id="member-auth-box" class="anim-spring">
           <div class="grid grid-cols-2 gap-2.5 mb-5">
             <button id="member-tab-login" onclick="switchMemberForm('login')"
@@ -772,14 +687,12 @@
             </button>
           </div>
 
-          <!-- Login Form -->
           <form id="form-member-login" onsubmit="handleMemberLogin(event)" class="space-y-4">
             <div>
               <label class="block text-xs font-extrabold mb-1.5">📱 Phone Number</label>
               <input type="tel" id="login-phone" required placeholder="Type your phone number"
                 class="w-full glass-input rounded-2xl px-4 py-3.5 text-sm font-semibold" />
             </div>
-
             <div>
               <label class="block text-xs font-extrabold mb-1.5">🔑 Your Password</label>
               <div class="relative">
@@ -790,20 +703,17 @@
                 </button>
               </div>
             </div>
-
             <button type="submit" class="spring-btn w-full py-4 rounded-2xl accent-btn font-extrabold text-sm sm:text-base">
               Enter <span class="dyn-guild-name">R7 ARMY</span> 🚀
             </button>
           </form>
 
-          <!-- Register Form -->
           <form id="form-member-register" onsubmit="handleMemberRegister(event)" class="space-y-4 hidden">
             <div>
               <label class="block text-xs font-extrabold mb-1">🧑 Your Full Name *</label>
               <input type="text" id="reg-fullname" required placeholder="e.g. Rohan Sharma"
                 class="w-full glass-input rounded-2xl px-4 py-3 text-sm font-semibold" />
             </div>
-
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
               <div>
                 <label class="block text-xs font-extrabold mb-1">🎯 Free Fire UID *</label>
@@ -816,7 +726,6 @@
                   class="w-full glass-input rounded-2xl px-4 py-3 text-sm font-mono font-semibold" />
               </div>
             </div>
-
             <div>
               <label class="block text-xs font-extrabold mb-1">🔑 Create Password *</label>
               <div class="relative">
@@ -827,14 +736,12 @@
                 </button>
               </div>
             </div>
-
             <button type="submit" class="spring-btn w-full py-4 rounded-2xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white font-extrabold text-sm sm:text-base shadow-lg">
               Join <span class="dyn-guild-name">R7 ARMY</span> Now ✨
             </button>
           </form>
         </div>
 
-        <!-- MAIN ADMIN AUTH -->
         <div id="admin-auth-box" class="hidden anim-spring">
           <form onsubmit="handleAdminLogin(event)" class="space-y-4">
             <div>
@@ -847,7 +754,6 @@
                 </button>
               </div>
             </div>
-
             <button type="submit" class="spring-btn w-full py-4 rounded-2xl bg-gradient-to-r from-rose-600 to-amber-600 text-white font-extrabold text-sm sm:text-base shadow-lg">
               Login as Main Admin 👑
             </button>
@@ -865,9 +771,7 @@
       </div>
     </section>
 
-    <!-- ========================================================= -->
-    <!-- CO-ADMIN MODE SWITCH BAR (Shown ONLY to Co-Admins)        -->
-    <!-- ========================================================= -->
+    <!-- CO-ADMIN SWITCH BAR -->
     <div id="coadmin-switch-bar" class="hidden mb-5 glass-panel rounded-3xl p-3 flex flex-col sm:flex-row items-center justify-between gap-2.5 border-2 border-indigo-500/40 anim-spring">
       <div class="flex items-center gap-2.5">
         <span class="w-9 h-9 rounded-2xl bg-indigo-500/20 text-indigo-400 flex items-center justify-center text-lg">⭐</span>
@@ -877,23 +781,14 @@
         </div>
       </div>
       <div class="grid grid-cols-2 gap-2 w-full sm:w-auto">
-        <button onclick="switchCoAdminView('member')" id="ca-view-member-btn" class="spring-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold accent-btn">
-          🎮 My Player View
-        </button>
-        <button onclick="switchCoAdminView('admin')" id="ca-view-admin-btn" class="spring-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold glass-subcard">
-          ⭐ Co-Admin Panel
-        </button>
+        <button onclick="switchCoAdminView('member')" id="ca-view-member-btn" class="spring-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold accent-btn">🎮 My Player View</button>
+        <button onclick="switchCoAdminView('admin')" id="ca-view-admin-btn" class="spring-btn px-3.5 py-2 rounded-2xl text-xs font-extrabold glass-subcard">⭐ Co-Admin Panel</button>
       </div>
     </div>
 
-    <!-- ========================================================= -->
-    <!-- SCREEN 2: GUILD MEMBER VIEW (4 CLEAR BOTTOM TABS)         -->
-    <!-- ========================================================= -->
+    <!-- SCREEN 2: GUILD MEMBER VIEW -->
     <section id="member-dashboard" class="hidden space-y-6">
-
-      <!-- MEMBER TAB 1: HOME -->
       <div id="member-tab-home" class="space-y-6">
-        <!-- 1. Guild Announcements -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 border-2 border-amber-400/40 anim-spring">
           <div class="flex items-center justify-between gap-2 mb-3.5">
             <div class="flex items-center gap-2.5">
@@ -903,20 +798,15 @@
                 <p class="text-xs text-muted-dyn">Important messages for all players</p>
               </div>
             </div>
-            <button onclick="openExplain('notes')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold shrink-0">
-              ❓ How It Works
-            </button>
+            <button onclick="openExplain('notes')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold shrink-0">❓ How It Works</button>
           </div>
           <div id="member-notes-list" class="space-y-2.5"></div>
         </div>
 
-        <!-- 2. My Player Card & Weekly Glory -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 anim-spring anim-d1">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
             <div class="flex items-center gap-3">
-              <div class="w-12 h-12 rounded-2xl accent-btn flex items-center justify-center text-xl font-extrabold">
-                🏆
-              </div>
+              <div class="w-12 h-12 rounded-2xl accent-btn flex items-center justify-center text-xl font-extrabold">🏆</div>
               <div>
                 <div class="flex items-center gap-2 flex-wrap">
                   <h2 id="md-member-name" class="font-heading text-xl sm:text-2xl font-extrabold">Player Name</h2>
@@ -932,13 +822,10 @@
             <div class="flex flex-wrap items-center gap-2">
               <div id="md-today-att-badge"></div>
               <div id="md-safety-badge-wrap"></div>
-              <button onclick="openExplain('glory')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold">
-                ❓ How It Works
-              </button>
+              <button onclick="openExplain('glory')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold">❓ How It Works</button>
             </div>
           </div>
 
-          <!-- Liquid Weekly Glory Bar -->
           <div class="glass-subcard rounded-2xl p-4 sm:p-5 mb-5">
             <div class="flex items-end justify-between mb-2">
               <div>
@@ -950,14 +837,12 @@
               </div>
               <span id="md-glory-percent" class="text-xs sm:text-sm font-extrabold px-3 py-1 rounded-xl glass-panel">0%</span>
             </div>
-
             <div class="w-full h-4 bg-slate-500/20 rounded-full overflow-hidden p-0.5">
               <div id="md-glory-bar" class="glory-liquid h-full rounded-full bg-gradient-to-r from-rose-500 via-amber-500 to-emerald-500" style="width: 0%"></div>
             </div>
             <p id="md-glory-hint" class="text-xs font-bold mt-2.5"></p>
           </div>
 
-          <!-- 4 Attendance Counters -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
             <div class="glass-subcard rounded-2xl p-3 text-center border border-emerald-500/30">
               <p id="md-count-present" class="font-heading text-xl font-extrabold text-emerald-500">0</p>
@@ -978,7 +863,6 @@
           </div>
         </div>
 
-        <!-- 3. Tell Admin If You Can't Play Today -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 anim-spring anim-d2">
           <div class="flex items-center justify-between gap-2 mb-4">
             <div class="flex items-center gap-3">
@@ -988,9 +872,7 @@
                 <p class="text-xs text-muted-dyn">Tap a quick reason below so Admin knows why you are absent or late</p>
               </div>
             </div>
-            <button onclick="openExplain('leave')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold shrink-0">
-              ❓ How It Works
-            </button>
+            <button onclick="openExplain('leave')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold shrink-0">❓ How It Works</button>
           </div>
 
           <div id="md-active-leave-banner" class="hidden mb-4 glass-subcard border border-sky-500/40 rounded-2xl p-4 flex items-center justify-between gap-3 anim-pop">
@@ -1000,9 +882,7 @@
               </p>
               <p id="md-active-leave-reason" class="text-sm font-bold mt-0.5"></p>
             </div>
-            <button onclick="cancelMyLeaveNotice()" class="spring-btn px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">
-              Cancel
-            </button>
+            <button onclick="cancelMyLeaveNotice()" class="spring-btn px-3 py-1.5 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">Cancel</button>
           </div>
 
           <form onsubmit="submitMemberLeave(event)" class="space-y-4">
@@ -1012,18 +892,13 @@
                 <input type="date" id="md-leave-date" onchange="checkExistingLeaveForDate()" required
                   class="w-full glass-input rounded-2xl px-3.5 py-2.5 text-sm font-bold" />
               </div>
-
               <div>
                 <label class="block text-xs font-extrabold mb-1">Select Status</label>
                 <div class="grid grid-cols-2 gap-2">
                   <button type="button" id="choice-leave-btn" onclick="selectMemberNoticeType('LEAVE')"
-                    class="spring-btn py-2.5 px-3 rounded-2xl text-xs font-extrabold border-2 border-sky-500 bg-sky-500/20">
-                    📩 Leave (Absent)
-                  </button>
+                    class="spring-btn py-2.5 px-3 rounded-2xl text-xs font-extrabold border-2 border-sky-500 bg-sky-500/20">📩 Leave (Absent)</button>
                   <button type="button" id="choice-late-btn" onclick="selectMemberNoticeType('LATE')"
-                    class="spring-btn py-2.5 px-3 rounded-2xl text-xs font-extrabold border-2 border-transparent glass-subcard text-muted-dyn">
-                    ⏰ Coming Late
-                  </button>
+                    class="spring-btn py-2.5 px-3 rounded-2xl text-xs font-extrabold border-2 border-transparent glass-subcard text-muted-dyn">⏰ Coming Late</button>
                 </div>
               </div>
             </div>
@@ -1045,22 +920,17 @@
                 class="w-full glass-input rounded-2xl px-4 py-3 text-sm font-semibold" />
             </div>
 
-            <button type="submit" class="spring-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl accent-btn font-extrabold text-sm">
-              Send Reason to Admin 🚀
-            </button>
+            <button type="submit" class="spring-btn w-full sm:w-auto px-6 py-3.5 rounded-2xl accent-btn font-extrabold text-sm">Send Reason to Admin 🚀</button>
           </form>
         </div>
 
-        <!-- 4. Ask Question to Admin -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4 anim-spring anim-d3">
           <div class="flex items-center justify-between gap-2">
             <div>
               <h2 class="font-heading text-lg sm:text-xl font-extrabold">❓ Ask Admin a Question</h2>
               <p class="text-xs text-muted-dyn">Or tap <strong>Chat & DMs</strong> below to talk in Group Chat or 1-on-1!</p>
             </div>
-            <button onclick="switchMemberBottomTab('chat')" class="spring-btn px-3.5 py-2 rounded-2xl accent-btn text-xs font-extrabold">
-              💬 Open Chat
-            </button>
+            <button onclick="switchMemberBottomTab('chat')" class="spring-btn px-3.5 py-2 rounded-2xl accent-btn text-xs font-extrabold">💬 Open Chat</button>
           </div>
 
           <div class="flex flex-wrap gap-2">
@@ -1072,21 +942,15 @@
           <form onsubmit="submitMemberQuestion(event)" class="flex flex-col sm:flex-row gap-2.5">
             <input type="text" id="md-question-input" required placeholder="Type your question here..."
               class="flex-1 glass-input rounded-2xl px-4 py-3 text-sm font-semibold" />
-            <button type="submit" class="spring-btn px-5 py-3 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-              Ask Now 📩
-            </button>
+            <button type="submit" class="spring-btn px-5 py-3 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">Ask Now 📩</button>
           </form>
 
           <div id="member-qa-list" class="space-y-2.5"></div>
         </div>
       </div>
 
-      <!-- MEMBER TAB 2: CHAT & DMs (GROUP CHAT WITH @MENTIONS + PERSONAL DMs) -->
-      <div id="member-tab-chat" class="hidden space-y-4 anim-spring">
-        <!-- Shared Chat & DM Workspace gets mounted here -->
-      </div>
+      <div id="member-tab-chat" class="hidden space-y-4 anim-spring"></div>
 
-      <!-- MEMBER TAB 3: GUILD DIRECTORY & SEARCH -->
       <div id="member-tab-guild" class="hidden space-y-5 anim-spring">
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
@@ -1094,9 +958,7 @@
               <h2 class="font-heading text-xl font-extrabold">🔍 Guild Roster & Player Search</h2>
               <p class="text-xs text-muted-dyn">Search by Name, Free Fire UID, Phone, Role, or Safe/Warning — tap Message to chat!</p>
             </div>
-            <button onclick="openExplain('search')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold self-start">
-              ❓ How It Works
-            </button>
+            <button onclick="openExplain('search')" class="spring-btn px-3 py-1.5 rounded-xl glass-subcard text-xs font-extrabold self-start">❓ How It Works</button>
           </div>
 
           <div class="relative">
@@ -1119,7 +981,6 @@
         </div>
       </div>
 
-      <!-- MEMBER TAB 4: KID-FRIENDLY EASY GUIDE -->
       <div id="member-tab-guide" class="hidden space-y-5 anim-spring">
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center justify-between gap-2">
@@ -1163,15 +1024,10 @@
           </div>
         </div>
       </div>
-
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SCREEN 3: ADMIN & CO-ADMIN CONTROL PANEL                  -->
-    <!-- ========================================================= -->
+    <!-- SCREEN 3: ADMIN & CO-ADMIN CONTROL PANEL -->
     <section id="admin-dashboard" class="hidden space-y-6">
-
-      <!-- Role Header Banner -->
       <div class="glass-panel rounded-3xl p-4 sm:px-6 flex flex-wrap items-center justify-between gap-2 anim-spring">
         <div class="flex items-center gap-2.5">
           <span id="admin-panel-role-icon" class="text-2xl">👑</span>
@@ -1185,7 +1041,6 @@
         </button>
       </div>
 
-      <!-- ADMIN TAB 1: DAILY ATTENDANCE -->
       <div id="admin-tab-attendance" class="glass-panel rounded-3xl p-5 sm:p-6 space-y-5 anim-spring">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-400/20 pb-4">
           <div>
@@ -1195,7 +1050,6 @@
             </div>
             <p class="text-xs text-muted-dyn">Mark Present, Late, Leave, or Absent — players get notified automatically</p>
           </div>
-
           <div class="flex flex-wrap items-center gap-2">
             <input type="date" id="admin-att-date" onchange="renderAdminAttendance()"
               class="glass-input rounded-2xl px-3.5 py-2 text-sm font-extrabold" />
@@ -1244,12 +1098,8 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 2: CHAT & DMs (GROUP CHAT + PERSONAL DMs) -->
-      <div id="admin-tab-chat" class="hidden space-y-4 anim-spring">
-        <!-- Shared Chat & DM Workspace gets mounted here -->
-      </div>
+      <div id="admin-tab-chat" class="hidden space-y-4 anim-spring"></div>
 
-      <!-- ADMIN TAB 3: WEEKLY GLORY & NOTES / PUSH -->
       <div id="admin-tab-notes" class="hidden space-y-6 anim-spring">
         <div class="glass-panel rounded-3xl p-5 sm:p-6 border-2 border-amber-500/40 space-y-4">
           <div class="flex items-center justify-between gap-2">
@@ -1297,12 +1147,8 @@
                 <span>🔔 Also send Push Notification alert</span>
               </label>
               <div class="flex gap-2">
-                <button type="submit" id="note-submit-btn" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-                  📢 Post Notice
-                </button>
-                <button type="button" id="note-cancel-edit-btn" onclick="cancelEditNote()" class="hidden spring-btn px-4 py-2.5 rounded-2xl glass-subcard text-xs font-bold">
-                  Cancel
-                </button>
+                <button type="submit" id="note-submit-btn" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">📢 Post Notice</button>
+                <button type="button" id="note-cancel-edit-btn" onclick="cancelEditNote()" class="hidden spring-btn px-4 py-2.5 rounded-2xl glass-subcard text-xs font-bold">Cancel</button>
               </div>
             </div>
           </form>
@@ -1316,7 +1162,6 @@
               <h2 class="font-heading text-xl font-extrabold">🏆 Weekly Glory (Target: <span class="dyn-glory-goal">4,000</span>)</h2>
               <p class="text-xs text-muted-dyn">Reaching the Glory target automatically sets badge to <strong>🟢 SAFE</strong>.</p>
             </div>
-
             <button onclick="resetAllGloryConfirm()"
               class="spring-btn px-4 py-2.5 rounded-2xl bg-rose-500/15 text-rose-500 border border-rose-500/30 text-xs font-extrabold">
               🔄 Reset New Week
@@ -1336,9 +1181,7 @@
         </div>
       </div>
 
-      <!-- ADMIN TAB 4: PLAYERS, CO-ADMIN ASSIGN, Q&A & GUILD SETTINGS -->
       <div id="admin-tab-members" class="hidden space-y-6 anim-spring">
-        <!-- 1. Member Questions & Replies -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="border-b border-slate-400/20 pb-3">
             <h2 class="font-heading text-lg sm:text-xl font-extrabold">❓ Player Questions & Replies</h2>
@@ -1347,17 +1190,13 @@
           <div id="admin-qa-list" class="space-y-3"></div>
         </div>
 
-        <!-- 2. Manage Players & Co-Admin Assignment -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-400/20 pb-4">
             <div>
               <h2 class="font-heading text-lg sm:text-xl font-extrabold">👥 Guild Players & Co-Admin Roles</h2>
               <p class="text-xs text-muted-dyn">Search, edit any player, DM 1-on-1, or assign Co-Admin powers</p>
             </div>
-            <button onclick="openAddMemberModal()"
-              class="spring-btn px-4 py-2.5 rounded-2xl accent-btn text-xs font-extrabold">
-              ➕ Add Player
-            </button>
+            <button onclick="openAddMemberModal()" class="spring-btn px-4 py-2.5 rounded-2xl accent-btn text-xs font-extrabold">➕ Add Player</button>
           </div>
 
           <div class="relative">
@@ -1372,7 +1211,6 @@
           <div id="admin-members-list" class="space-y-3"></div>
         </div>
 
-        <!-- 3. Guild Customization (Edit Guild Name, Glory Goal, Live Banner) -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center gap-3 border-b border-slate-400/20 pb-3">
             <span class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center text-xl">⚙️</span>
@@ -1400,13 +1238,10 @@
               <input type="text" id="setting-announcement-banner" placeholder="e.g. 🔥 Guild War Tonight at 8:30 PM IST!"
                 class="w-full glass-input rounded-2xl px-3.5 py-2.5 text-sm font-semibold" />
             </div>
-            <button type="submit" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-              💾 Save Guild Customization
-            </button>
+            <button type="submit" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">💾 Save Guild Customization</button>
           </form>
         </div>
 
-        <!-- 4. AI Guild Message Helper -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 space-y-4">
           <div class="flex items-center gap-3">
             <span class="w-11 h-11 rounded-2xl accent-btn flex items-center justify-center text-xl">🤖</span>
@@ -1425,13 +1260,10 @@
           <div>
             <textarea id="ai-message-box" rows="5" class="w-full glass-input rounded-2xl p-4 text-xs sm:text-sm font-medium"
               placeholder="Tap any button above to auto-create a message..."></textarea>
-            <button onclick="copyAiMessage()" class="spring-btn mt-2 px-5 py-2.5 rounded-2xl accent-btn text-xs font-extrabold">
-              📋 Copy Message
-            </button>
+            <button onclick="copyAiMessage()" class="spring-btn mt-2 px-5 py-2.5 rounded-2xl accent-btn text-xs font-extrabold">📋 Copy Message</button>
           </div>
         </div>
 
-        <!-- 5. Main Admin Password & JSON Backup -->
         <div class="glass-panel rounded-3xl p-5 sm:p-6 grid grid-cols-1 sm:grid-cols-2 gap-6">
           <form id="main-admin-pass-box" onsubmit="changeAdminPassword(event)" class="space-y-3">
             <h3 class="font-heading text-base font-extrabold">🔑 Main Admin Password</h3>
@@ -1445,9 +1277,7 @@
           <div class="space-y-3">
             <h3 class="font-heading text-base font-extrabold">💾 Safe Backup (.JSON)</h3>
             <div class="flex flex-wrap gap-2.5">
-              <button onclick="exportBackupJson()" class="spring-btn px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold">
-                ⬇️ Export Backup
-              </button>
+              <button onclick="exportBackupJson()" class="spring-btn px-4 py-2.5 rounded-2xl bg-emerald-600 text-white text-xs font-extrabold">⬇️ Export Backup</button>
               <label class="spring-btn px-4 py-2.5 rounded-2xl glass-subcard text-xs font-extrabold cursor-pointer">
                 ⬆️ Restore Backup
                 <input type="file" accept=".json" onchange="importBackupJson(event)" class="hidden" />
@@ -1456,14 +1286,10 @@
           </div>
         </div>
       </div>
-
     </section>
 
-    <!-- ========================================================= -->
-    <!-- SHARED CHAT & DMs WORKSPACE (GROUP CHAT + PERSONAL DMs)   -->
-    <!-- ========================================================= -->
+    <!-- SHARED CHAT & DMs WORKSPACE -->
     <div id="shared-chat-workspace" class="hidden glass-panel rounded-3xl p-4 sm:p-6 space-y-4">
-      <!-- Top Sub-Tab Switcher: Group Chat vs Personal DMs -->
       <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-slate-400/20 pb-3.5">
         <div class="grid grid-cols-2 gap-2 p-1 glass-subcard rounded-2xl w-full sm:w-auto">
           <button onclick="switchChatSubTab('group')" id="chat-subtab-group"
@@ -1479,15 +1305,11 @@
 
         <div class="flex items-center gap-2 self-end sm:self-center">
           <button onclick="openExplain('chat')" class="spring-btn px-3 py-2 rounded-2xl glass-subcard text-xs font-extrabold">❓ How It Works</button>
-          <button onclick="openNewDmModal()" class="spring-btn px-4 py-2 rounded-2xl accent-btn text-xs font-extrabold">
-            ✉️ + New DM
-          </button>
+          <button onclick="openNewDmModal()" class="spring-btn px-4 py-2 rounded-2xl accent-btn text-xs font-extrabold">✉️ + New DM</button>
         </div>
       </div>
 
-      <!-- SUB-VIEW A: GUILD GROUP CHAT WITH @MENTIONS -->
       <div id="chat-panel-group" class="space-y-3">
-        <!-- Pinned Message Strip -->
         <div id="group-pinned-bar" class="hidden glass-subcard rounded-2xl p-3 border border-amber-500/40 flex items-center justify-between gap-2">
           <div class="min-w-0">
             <span class="text-[10px] font-extrabold uppercase text-amber-500">📌 Pinned in Group Chat</span>
@@ -1496,7 +1318,6 @@
           <button id="group-unpin-btn" onclick="unpinAllGroupMessages()" class="hidden text-xs font-extrabold text-muted-dyn px-2 py-1">✕</button>
         </div>
 
-        <!-- Group Chat Search Bar -->
         <div class="relative">
           <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-muted-dyn text-xs"></i>
           <input type="text" id="group-chat-search" oninput="renderGroupChat()"
@@ -1506,35 +1327,26 @@
             class="absolute right-2.5 top-1.5 w-6 h-6 rounded-lg glass-subcard text-[11px] font-extrabold">✕</button>
         </div>
 
-        <!-- Group Messages Feed -->
         <div id="group-messages-scroll" class="glass-subcard rounded-3xl p-4 h-[46vh] overflow-y-auto space-y-3"></div>
 
-        <!-- Interactive Floating @Mention Picker -->
         <div class="relative">
           <div id="mention-picker-popup" class="hidden absolute bottom-full left-0 right-0 mb-2 glass-panel rounded-2xl p-2 shadow-2xl border border-indigo-500/40 max-h-48 overflow-y-auto z-30 anim-pop">
             <p class="text-[10px] font-extrabold uppercase text-muted-dyn px-2.5 py-1">🏷️ Tap to @Mention:</p>
             <div id="mention-picker-list" class="space-y-1"></div>
           </div>
 
-          <!-- Quick @Tag Trigger + Input Box -->
           <form onsubmit="sendGroupChatMessage(event)" class="flex items-center gap-2">
             <button type="button" onclick="insertAtSymbolAndOpenPicker()" title="Mention someone (@)"
-              class="spring-btn w-11 h-11 rounded-2xl glass-subcard text-sm font-extrabold text-amber-500 shrink-0">
-              @
-            </button>
+              class="spring-btn w-11 h-11 rounded-2xl glass-subcard text-sm font-extrabold text-amber-500 shrink-0">@</button>
             <input type="text" id="group-chat-input" oninput="handleGroupInputTyping(this)" required
               placeholder="Message guild... Type @ to mention @everyone or a player!"
               class="flex-1 glass-input rounded-2xl px-4 py-3 text-xs sm:text-sm font-semibold" />
-            <button type="submit" class="spring-btn px-5 py-3 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold shrink-0">
-              Send 🚀
-            </button>
+            <button type="submit" class="spring-btn px-5 py-3 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold shrink-0">Send 🚀</button>
           </form>
         </div>
       </div>
 
-      <!-- SUB-VIEW B: 1-ON-1 PERSONAL MESSAGES (DMs) -->
       <div id="chat-panel-dms" class="hidden grid grid-cols-1 md:grid-cols-12 gap-4">
-        <!-- Left Conversation List -->
         <div class="md:col-span-5 space-y-2.5">
           <div class="relative">
             <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3 text-muted-dyn text-xs"></i>
@@ -1544,11 +1356,9 @@
             <button type="button" onclick="clearInput('dm-inbox-search', renderDmWorkspace)"
               class="absolute right-2.5 top-1.5 w-6 h-6 rounded-lg glass-subcard text-[11px] font-extrabold">✕</button>
           </div>
-
           <div id="dm-thread-list" class="space-y-2 max-h-[50vh] overflow-y-auto pr-1"></div>
         </div>
 
-        <!-- Right Active Chat Thread -->
         <div class="md:col-span-7 glass-subcard rounded-3xl p-4 flex flex-col justify-between min-h-[350px] max-h-[58vh]">
           <div id="dm-chat-header" class="border-b border-slate-400/20 pb-2.5 mb-2.5 flex items-center justify-between">
             <p class="text-xs font-extrabold text-muted-dyn">Select a chat on the left or tap "+ New DM"</p>
@@ -1564,19 +1374,14 @@
           <form id="dm-send-form" onsubmit="sendPersonalMessage(event)" class="hidden pt-2.5 border-t border-slate-400/20 flex gap-2">
             <input type="text" id="dm-message-input" required placeholder="Type a private message..."
               class="flex-1 glass-input rounded-2xl px-4 py-2.5 text-xs sm:text-sm font-semibold" />
-            <button type="submit" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">
-              Send 🚀
-            </button>
+            <button type="submit" class="spring-btn px-5 py-2.5 rounded-2xl accent-btn text-xs sm:text-sm font-extrabold">Send 🚀</button>
           </form>
         </div>
       </div>
     </div>
-
   </main>
 
-  <!-- ========================================================= -->
-  <!-- BOTTOM NAVIGATION BAR (MEMBER & ADMIN/CO-ADMIN)           -->
-  <!-- ========================================================= -->
+  <!-- BOTTOM NAVIGATION BARS -->
   <nav id="member-bottom-nav" class="hidden fixed bottom-0 inset-x-0 z-40 glass-panel border-x-0 border-b-0">
     <div class="max-w-2xl mx-auto px-2 py-2 grid grid-cols-4 gap-1.5">
       <button onclick="switchMemberBottomTab('home')" id="mnav-home"
@@ -1630,9 +1435,6 @@
     </div>
   </nav>
 
-  <!-- ========================================================= -->
-  <!-- JAVASCRIPT: ZERO-DATA-LOSS SYNC + GROUP CHAT + @MENTIONS  -->
-  <!-- ========================================================= -->
   <script>
     const DB_URL = 'https://r7-army-sync-default-rtdb.firebaseio.com/r7_army_guild.json';
     const CACHE_KEY = 'r7_army_zero_loss_cache_v4';
@@ -1650,53 +1452,11 @@
       return new Date(now.getTime() - offset).toISOString().split('T')[0];
     }
 
-    // ===========================================================
-    // PWA MANIFEST, SERVICE WORKER & PHONE INSTALL PROMPT
-    // ===========================================================
-    // ===========================================================
-    // PWA MANIFEST, SERVICE WORKER & PHONE INSTALL PROMPT
-    // ===========================================================
     let deferredInstallPrompt = null;
 
     (function setupPwaManifestAndSw() {
       if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
         navigator.serviceWorker.register('/sw.js').catch(() => {});
-      }
-    })();
-        const manifestObj = {
-          name: 'R7 ARMY — Guild App',
-          short_name: 'R7 ARMY',
-          start_url: window.location.pathname || '/',
-          display: 'standalone',
-          background_color: '#0f172a',
-          theme_color: '#4f46e5',
-          icons: [
-            { src: iconUrl, sizes: '192x192', type: 'image/svg+xml' },
-            { src: iconUrl, sizes: '512x512', type: 'image/svg+xml' }
-          ]
-        };
-        const mBlob = new Blob([JSON.stringify(manifestObj)], { type: 'application/manifest+json' });
-        const linkEl = document.getElementById('pwa-manifest-link');
-        if (linkEl) linkEl.href = URL.createObjectURL(mBlob);
-      } catch (e) {}
-
-      if ('serviceWorker' in navigator && window.location.protocol.startsWith('http')) {
-        try {
-          const swCode = `
-            self.addEventListener('install', e => self.skipWaiting());
-            self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
-            self.addEventListener('fetch', e => {});
-            self.addEventListener('notificationclick', e => {
-              e.notification.close();
-              e.waitUntil(clients.matchAll({ type: 'window' }).then(list => {
-                if (list.length > 0) return list[0].focus();
-                return clients.openWindow('/');
-              }));
-            });
-          `;
-          const swBlob = new Blob([swCode], { type: 'application/javascript' });
-          navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(() => {});
-        } catch (e) {}
       }
     })();
 
@@ -1743,9 +1503,6 @@
       }
     }
 
-    // ===========================================================
-    // THEME & NOTIFICATION PREFERENCES
-    // ===========================================================
     let uiPrefs = {
       theme: 'system',
       accent: '#4f46e5',
@@ -1866,9 +1623,6 @@
 
     function logoutAndCloseTheme() { closeThemeModal(); logout(); }
 
-    // ===========================================================
-    // MOBILE PUSH NOTIFICATIONS & SOUND ENGINE
-    // ===========================================================
     function updateNotificationBellUI() {
       const icon = document.getElementById('notif-bell-icon');
       const label = document.getElementById('notif-bell-label');
@@ -2001,9 +1755,6 @@
       document.getElementById('live-push-banner').classList.add('hidden');
     }
 
-    // ===========================================================
-    // CONTEXTUAL "HOW IT WORKS" EASY GUIDE SYSTEM
-    // ===========================================================
     const EXPLAIN_TOPICS = {
       welcome: {
         icon: '📖',
@@ -2092,9 +1843,6 @@
       m.classList.remove('flex');
     }
 
-    // ===========================================================
-    // ZERO-DATA-LOSS DATABASE NORMALIZATION & LIVE SYNC
-    // ===========================================================
     function toArraySafe(val) {
       if (!val) return [];
       if (Array.isArray(val)) return val.filter(Boolean);
@@ -2325,11 +2073,9 @@
       }
     }
 
-    // Check incoming Broadcasts, Group @Mentions, Personal DMs, Attendance & Glory updates
     function detectIncomingEventsAndNotify(prevState, nextState) {
       const myActorId = getMyActorId();
 
-      // 1. Admin Broadcast Push
       if (nextState.latestPush && uiPrefs.notifPrefs.adminBroadcast) {
         fireUnifiedAlert({
           id: nextState.latestPush.id,
@@ -2341,7 +2087,6 @@
 
       if (!myActorId) return;
 
-      // 2. Group Chat @Mention Alert
       if (uiPrefs.notifPrefs.groupMentions && nextState.groupChat.length > 0) {
         const latestGc = nextState.groupChat[nextState.groupChat.length - 1];
         if (latestGc && latestGc.senderId !== myActorId && latestGc.id !== localStorage.getItem(SEEN_MENTION_KEY)) {
@@ -2363,7 +2108,6 @@
         }
       }
 
-      // 3. Incoming Personal Message (DM)
       if (uiPrefs.notifPrefs.personalDMs && nextState.dms.length > 0) {
         const incomingForMe = nextState.dms.filter(d => d.toId === myActorId);
         const latestDm = incomingForMe[incomingForMe.length - 1];
@@ -2378,7 +2122,6 @@
         }
       }
 
-      // 4. Player-Specific Events (Attendance Marked & Weekly Glory Updated)
       if (session && session.role !== 'admin' && session.memberId) {
         const today = getTodayDate();
         const todayRec = nextState.attendance[today] && nextState.attendance[today][session.memberId];
@@ -2444,9 +2187,6 @@
 
     setInterval(() => fetchCloudState(false), 3500);
 
-    // ===========================================================
-    // PERSISTENT AUTO-LOGIN SESSION
-    // ===========================================================
     function savePersistentSession(sessObj) {
       session = { ...sessObj, savedAt: Date.now() };
       try { localStorage.setItem(SESSION_KEY, JSON.stringify(session)); } catch (e) {}
@@ -2512,9 +2252,6 @@
       }
     }
 
-    // ===========================================================
-    // HELPERS
-    // ===========================================================
     function escapeHtml(str) {
       if (str === null || str === undefined) return '';
       return String(str)
@@ -2604,9 +2341,6 @@
       document.getElementById('confirm-ok-btn').onclick = () => { close(); onYes(); };
     }
 
-    // ===========================================================
-    // LOGIN & REGISTRATION
-    // ===========================================================
     function togglePassword(inputId, btn) {
       const inp = document.getElementById(inputId);
       if (inp.type === 'password') {
@@ -2824,9 +2558,6 @@
       showToast('Logged out! Saved session cleared.', 'info');
     }
 
-    // ===========================================================
-    // BOTTOM NAVIGATION SWITCHERS (MEMBER & ADMIN)
-    // ===========================================================
     function switchMemberBottomTab(tab) {
       memberBottomTab = tab;
       ['home', 'chat', 'guild', 'guide'].forEach(t => {
@@ -2907,10 +2638,7 @@
       }
     }
 
-    // ===========================================================
-    // GUILD GROUP CHAT WITH INTERACTIVE @MENTION PICKER
-    // ===========================================================
-    let activeMentionTargets = []; // [{id, label}]
+    let activeMentionTargets = [];
 
     function getMentionCandidates() {
       const list = [
@@ -2994,7 +2722,6 @@
       const myId = getMyActorId();
       const canModerate = isCurrentUserAdminOrCoAdmin();
 
-      // Pinned Strip
       const pinnedMsg = [...(state.groupChat || [])].reverse().find(m => m.pinned);
       const pinBar = document.getElementById('group-pinned-bar');
       const pinText = document.getElementById('group-pinned-text');
@@ -3055,7 +2782,6 @@
       const text = inp.value.trim();
       if (!text) return;
 
-      // Detect @mentions in text
       const detectedIds = new Set(activeMentionTargets.filter(t => text.includes('@' + t.label)).map(t => t.id));
       if (text.toLowerCase().includes('@everyone')) detectedIds.add('everyone');
       if (text.toLowerCase().includes('@admin')) detectedIds.add('ADMIN_MAIN');
@@ -3106,9 +2832,6 @@
       renderGroupChat();
     }
 
-    // ===========================================================
-    // 1-ON-1 PERSONAL MESSAGE (DM) SYSTEM FOR ALL
-    // ===========================================================
     function getAllChattableUsers() {
       const myId = getMyActorId();
       const list = [];
@@ -3292,11 +3015,7 @@
       }
 
       if (msgs.length === 0) {
-        scrollEl.innerHTML = `
-          <div class="text-center py-8 text-muted-dyn">
-            <p class="text-xs font-bold">No messages with ${escapeHtml(partner.name)} yet. Send the first message below!</p>
-          </div>
-        `;
+        scrollEl.innerHTML = `<div class="text-center py-8 text-muted-dyn"><p class="text-xs font-bold">No messages with ${escapeHtml(partner.name)} yet. Send the first message below!</p></div>`;
       } else {
         scrollEl.innerHTML = msgs.map(m => {
           const isMine = m.fromId === myId;
@@ -3351,9 +3070,6 @@
       await patchCloudState({ dms: updatedDMs }, true);
     }
 
-    // ===========================================================
-    // GUILD ROSTER & UNIVERSAL SEARCH (MEMBER TAB 3)
-    // ===========================================================
     function setGuildRosterFilter(filterKey) {
       guildRosterFilter = filterKey;
       ['ALL', 'COADMIN', 'SAFE', 'WARNING'].forEach(k => {
@@ -3412,7 +3128,6 @@
                 Weekly Glory: <strong>${glory.toLocaleString()} / ${goal.toLocaleString()}</strong>
               </p>
             </div>
-
             ${!isMe ? `
               <button onclick="startPersonalChatWith('${m.id}')" class="spring-btn px-4 py-2 rounded-2xl accent-btn text-xs font-extrabold self-start sm:self-center">
                 ✉️ Message
@@ -3423,9 +3138,6 @@
       }).join('');
     }
 
-    // ===========================================================
-    // MEMBER DASHBOARD RENDERING
-    // ===========================================================
     function renderMemberDashboard() {
       if (!session || session.role === 'admin') return;
       const m = state.members.find(x => x.id === session.memberId || x.phone === session.phone);
@@ -3651,9 +3363,6 @@
       `).join('');
     }
 
-    // ===========================================================
-    // ADMIN & CO-ADMIN PANEL
-    // ===========================================================
     function openPushComposerModal() {
       switchAdminTab('notes');
       document.getElementById('push-title-input').focus();
@@ -3709,7 +3418,6 @@
       showToast('Push notification sent to all members! 🔔', 'success');
     }
 
-    // --- TAB 1: DAILY ATTENDANCE ---
     function renderAdminAttendance() {
       const date = document.getElementById('admin-att-date').value || getTodayDate();
       const q = (document.getElementById('admin-att-search')?.value || '').trim().toLowerCase();
@@ -3773,21 +3481,13 @@
 
               <div class="grid grid-cols-4 gap-1.5 sm:flex sm:gap-2">
                 <button type="button" onclick="setMemberAttendance('${m.id}', 'present')"
-                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'PRESENT' ? 'bg-emerald-600 text-white border-emerald-600 shadow' : 'glass-panel text-muted-dyn'}">
-                  ✅ Present
-                </button>
+                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'PRESENT' ? 'bg-emerald-600 text-white border-emerald-600 shadow' : 'glass-panel text-muted-dyn'}">✅ Present</button>
                 <button type="button" onclick="setMemberAttendance('${m.id}', 'late')"
-                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'LATE' ? 'bg-amber-500 text-white border-amber-500 shadow' : 'glass-panel text-muted-dyn'}">
-                  ⏰ Late
-                </button>
+                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'LATE' ? 'bg-amber-500 text-white border-amber-500 shadow' : 'glass-panel text-muted-dyn'}">⏰ Late</button>
                 <button type="button" onclick="setMemberAttendance('${m.id}', 'leave')"
-                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'LEAVE' ? 'bg-sky-600 text-white border-sky-600 shadow' : 'glass-panel text-muted-dyn'}">
-                  📩 Leave
-                </button>
+                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'LEAVE' ? 'bg-sky-600 text-white border-sky-600 shadow' : 'glass-panel text-muted-dyn'}">📩 Leave</button>
                 <button type="button" onclick="setMemberAttendance('${m.id}', 'absent')"
-                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'ABSENT' ? 'bg-rose-600 text-white border-rose-600 shadow' : 'glass-panel text-muted-dyn'}">
-                  ❌ Absent
-                </button>
+                  class="spring-btn px-3 py-2 rounded-xl text-xs font-extrabold border ${st === 'ABSENT' ? 'bg-rose-600 text-white border-rose-600 shadow' : 'glass-panel text-muted-dyn'}">❌ Absent</button>
               </div>
             </div>
 
@@ -3881,7 +3581,6 @@
       showToast('Attendance saved & synced live!', 'success');
     }
 
-    // --- TAB 3: NOTES & WEEKLY GLORY ---
     function renderAdminNotes() {
       const container = document.getElementById('admin-notes-list');
       if (state.notes.length === 0) {
@@ -3984,449 +3683,4 @@
 
       container.innerHTML = filtered.map(m => {
         const glory = Number(m.glory) || 0;
-        const pct = Math.min(100, Math.round((glory / goal) * 100));
-        const safety = getMemberSafety(m);
-
-        return `
-          <div class="glass-subcard rounded-2xl p-4 space-y-3">
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
-              <div>
-                <h3 class="font-heading text-base font-extrabold">${escapeHtml(m.name)}</h3>
-                <p class="text-xs text-muted-dyn">UID: <span class="font-mono">${escapeHtml(m.uid)}</span> • Glory: <strong>${glory.toLocaleString()} / ${goal.toLocaleString()}</strong></p>
-              </div>
-              <div>
-                ${safety === 'SAFE'
-                  ? `<span class="px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-500 border border-emerald-500/30 text-xs font-extrabold">🟢 SAFE</span>`
-                  : `<span class="px-3 py-1 rounded-full bg-amber-500/20 text-amber-500 border border-amber-500/30 text-xs font-extrabold">⚠️ WARNING</span>`
-                }
-              </div>
-            </div>
-
-            <div class="w-full h-3 bg-slate-500/20 rounded-full overflow-hidden">
-              <div class="glory-liquid h-full rounded-full ${safety === 'SAFE' ? 'bg-emerald-500' : 'bg-amber-500'}" style="width: ${pct}%"></div>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-2 pt-1">
-              <input type="number" min="0" step="50" value="${glory}"
-                onchange="setMemberGlory('${m.id}', this.value)"
-                class="w-28 glass-input rounded-xl px-3 py-1.5 text-sm font-extrabold" />
-              <button onclick="addMemberGlory('${m.id}', 100)" class="spring-btn px-3 py-1.5 rounded-xl glass-panel text-xs font-extrabold">+100</button>
-              <button onclick="addMemberGlory('${m.id}', 500)" class="spring-btn px-3 py-1.5 rounded-xl glass-panel text-xs font-extrabold">+500</button>
-              <button onclick="setMemberGlory('${m.id}', ${goal})" class="spring-btn px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold">${goal.toLocaleString()} ✅</button>
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function setMemberGlory(memberId, val) {
-      const updatedMembers = state.members.map(m => {
-        if (m.id !== memberId) return m;
-        const g = Math.max(0, Number(val) || 0);
-        return normalizeMember({ ...m, glory: g, weeklyGlory: g });
-      });
-      state.members = updatedMembers;
-      renderAdminGlory();
-      await patchCloudState({ members: updatedMembers }, true);
-    }
-
-    async function addMemberGlory(memberId, delta) {
-      const updatedMembers = state.members.map(m => {
-        if (m.id !== memberId) return m;
-        const g = (Number(m.glory) || 0) + delta;
-        return normalizeMember({ ...m, glory: g, weeklyGlory: g });
-      });
-      state.members = updatedMembers;
-      renderAdminGlory();
-      await patchCloudState({ members: updatedMembers }, true);
-    }
-
-    function resetAllGloryConfirm() {
-      openConfirm(
-        'Reset New Week?',
-        'This sets every player’s Weekly Glory back to 0 for the new week.',
-        async () => {
-          const updatedMembers = state.members.map(m => normalizeMember({ ...m, glory: 0, weeklyGlory: 0 }));
-          await patchCloudState({ members: updatedMembers });
-          refreshAllAdminViews();
-          showToast('New week started! All glory set to 0.', 'success');
-        }
-      );
-    }
-
-    // --- TAB 4: Q&A, CO-ADMIN ASSIGNMENT, PLAYERS & GUILD SETTINGS ---
-    function renderAdminQA() {
-      const container = document.getElementById('admin-qa-list');
-      updateUnreadQaBadge();
-
-      if (!state.questions || state.questions.length === 0) {
-        container.innerHTML = `<p class="text-xs text-muted-dyn py-2">No player questions yet.</p>`;
-        return;
-      }
-
-      container.innerHTML = state.questions.map(q => `
-        <div class="glass-subcard rounded-2xl p-4 space-y-2.5 ${!q.reply ? 'border-amber-500/50' : ''}">
-          <div class="flex items-start justify-between gap-2">
-            <div>
-              <span class="text-xs font-extrabold text-indigo-400">${escapeHtml(q.memberName)}</span>
-              <span class="text-[11px] text-muted-dyn ml-2">${escapeHtml(q.date || q.createdAt)}</span>
-              <p class="text-sm font-extrabold mt-0.5">❓ ${escapeHtml(q.question)}</p>
-            </div>
-            <button onclick="deleteQuestion('${q.id}')" class="text-muted-dyn hover:text-rose-500 text-xs p-1">
-              <i class="fa-solid fa-trash"></i>
-            </button>
-          </div>
-
-          <div class="flex flex-wrap gap-1.5">
-            <button type="button" onclick="quickReplyQuestion('${q.id}', 'Guild War is tonight at 8:30 PM! Be online 10 mins early.')" class="px-2.5 py-1 rounded-lg glass-panel text-[11px] font-bold">⚔️ Tonight 8:30 PM</button>
-            <button type="button" onclick="quickReplyQuestion('${q.id}', 'Play BR/CS Ranked with guild squad to push Weekly Glory fast!')" class="px-2.5 py-1 rounded-lg glass-panel text-[11px] font-bold">🏆 Play with Guild</button>
-            <button type="button" onclick="quickReplyQuestion('${q.id}', 'Updated! Check your Glory bar now 👍')" class="px-2.5 py-1 rounded-lg glass-panel text-[11px] font-bold">✅ Glory Updated</button>
-          </div>
-
-          <div class="flex gap-2">
-            <input type="text" id="reply-input-${q.id}" value="${escapeHtml(q.reply || '')}" placeholder="Write reply for ${escapeHtml(q.memberName)}..."
-              class="flex-1 glass-input rounded-xl px-3 py-2 text-xs sm:text-sm font-semibold" />
-            <button onclick="saveQuestionReply('${q.id}')" class="spring-btn px-4 py-2 rounded-xl accent-btn text-xs font-extrabold">
-              Reply
-            </button>
-          </div>
-        </div>
-      `).join('');
-    }
-
-    async function quickReplyQuestion(qId, replyText) {
-      const updatedQs = state.questions.map(q => q.id === qId ? { ...q, reply: replyText, repliedBy: getCurrentActorName() } : q);
-      await patchCloudState({ questions: updatedQs });
-      renderAdminQA();
-      showToast('Reply sent live!', 'success');
-    }
-
-    async function saveQuestionReply(qId) {
-      const inp = document.getElementById(`reply-input-${qId}`);
-      if (!inp) return;
-      const updatedQs = state.questions.map(q => q.id === qId ? { ...q, reply: inp.value.trim(), repliedBy: getCurrentActorName() } : q);
-      await patchCloudState({ questions: updatedQs });
-      renderAdminQA();
-      showToast('Reply saved!', 'success');
-    }
-
-    async function deleteQuestion(qId) {
-      const updatedQs = state.questions.filter(q => q.id !== qId);
-      await patchCloudState({ questions: updatedQs }, true);
-      renderAdminQA();
-    }
-
-    function renderAdminMembers() {
-      const q = (document.getElementById('admin-members-search')?.value || '').trim().toLowerCase();
-      const container = document.getElementById('admin-members-list');
-      const isMainAdmin = session && session.role === 'admin';
-      const goal = getGloryGoal();
-
-      const filtered = state.members.filter(m => {
-        const safety = getMemberSafety(m);
-        return !q ||
-          m.name.toLowerCase().includes(q) ||
-          m.uid.toLowerCase().includes(q) ||
-          m.phone.toLowerCase().includes(q) ||
-          safety.toLowerCase().includes(q) ||
-          (m.isCoAdmin && 'co-admin coadmin'.includes(q));
-      });
-
-      if (filtered.length === 0) {
-        container.innerHTML = `<p class="text-xs text-muted-dyn py-4 text-center">No matching players found.</p>`;
-        return;
-      }
-
-      container.innerHTML = filtered.map(m => {
-        const safety = getMemberSafety(m);
-        return `
-          <div class="glass-subcard rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-            <div>
-              <div class="flex items-center gap-2 flex-wrap">
-                <h3 class="font-heading text-base font-extrabold">${escapeHtml(m.name)}</h3>
-                ${m.isCoAdmin
-                  ? `<span class="px-2.5 py-0.5 rounded-full bg-indigo-500/20 text-indigo-400 border border-indigo-500/30 text-[11px] font-extrabold">⭐ Co-Admin</span>`
-                  : `<span class="px-2.5 py-0.5 rounded-full glass-panel text-[11px] font-bold text-muted-dyn">🎮 Member</span>`
-                }
-                <span class="text-xs font-extrabold px-2.5 py-0.5 rounded-full ${safety === 'SAFE' ? 'bg-emerald-500/20 text-emerald-500' : 'bg-amber-500/20 text-amber-500'}">
-                  ${safety === 'SAFE' ? '🟢 SAFE' : '⚠️ WARNING'}
-                </span>
-              </div>
-              <p class="text-xs text-muted-dyn mt-1">
-                UID: <span class="font-mono font-bold">${escapeHtml(m.uid)}</span> •
-                Phone: <span class="font-mono font-bold">${escapeHtml(m.phone)}</span> •
-                Pass: <span class="font-mono">${escapeHtml(m.password)}</span> •
-                Glory: <strong>${(Number(m.glory) || 0).toLocaleString()}/${goal.toLocaleString()}</strong>
-              </p>
-            </div>
-
-            <div class="flex flex-wrap gap-2">
-              <button onclick="startPersonalChatWith('${m.id}')" class="spring-btn px-3 py-2 rounded-xl glass-panel text-xs font-extrabold">
-                ✉️ DM
-              </button>
-              ${isMainAdmin ? `
-                <button onclick="toggleCoAdminRole('${m.id}')" class="spring-btn px-3 py-2 rounded-xl ${m.isCoAdmin ? 'bg-amber-500/20 text-amber-500' : 'bg-indigo-500/20 text-indigo-400'} text-xs font-extrabold">
-                  ${m.isCoAdmin ? '⭐ Demote' : '⭐ Make Co-Admin'}
-                </button>
-              ` : ''}
-              <button onclick="openEditMemberModal('${m.id}')" class="spring-btn px-3.5 py-2 rounded-xl accent-btn text-xs font-extrabold">
-                ✏️ Edit
-              </button>
-              ${isMainAdmin ? `
-                <button onclick="deleteMemberConfirm('${m.id}')" class="spring-btn px-3 py-2 rounded-xl bg-rose-500/15 text-rose-500 text-xs font-extrabold">
-                  🗑️
-                </button>
-              ` : ''}
-            </div>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function toggleCoAdminRole(memberId) {
-      if (!session || session.role !== 'admin') return;
-      const target = state.members.find(m => m.id === memberId);
-      if (!target) return;
-      const nextCoAdmin = !target.isCoAdmin;
-
-      const updatedMembers = state.members.map(m =>
-        m.id === memberId ? normalizeMember({ ...m, isCoAdmin: nextCoAdmin, role: nextCoAdmin ? 'coadmin' : 'member' }) : m
-      );
-
-      await patchCloudState({ members: updatedMembers });
-      renderAdminMembers();
-      showToast(nextCoAdmin ? `⭐ ${target.name} is now a Co-Admin!` : `${target.name} is now a regular Member.`, 'success');
-    }
-
-    function openAddMemberModal() {
-      const isMainAdmin = session && session.role === 'admin';
-      document.getElementById('member-modal-title').textContent = 'Add New Player';
-      document.getElementById('edit-member-id').value = '';
-      document.getElementById('edit-fullname').value = '';
-      document.getElementById('edit-uid').value = '';
-      document.getElementById('edit-phone').value = '';
-      document.getElementById('edit-password').value = '123';
-      document.getElementById('edit-glory').value = 0;
-      document.getElementById('edit-status-override').value = 'AUTO';
-      document.getElementById('edit-is-coadmin').checked = false;
-      document.getElementById('edit-coadmin-row').style.display = isMainAdmin ? 'flex' : 'none';
-
-      const modal = document.getElementById('member-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function openEditMemberModal(memberId) {
-      const m = state.members.find(x => x.id === memberId);
-      if (!m) return;
-      const isMainAdmin = session && session.role === 'admin';
-
-      document.getElementById('member-modal-title').textContent = `Edit ${m.name}`;
-      document.getElementById('edit-member-id').value = m.id;
-      document.getElementById('edit-fullname').value = m.name;
-      document.getElementById('edit-uid').value = m.uid;
-      document.getElementById('edit-phone').value = m.phone;
-      document.getElementById('edit-password').value = m.password;
-      document.getElementById('edit-glory').value = m.glory || 0;
-      document.getElementById('edit-status-override').value = m.forceWarning || 'AUTO';
-      document.getElementById('edit-is-coadmin').checked = Boolean(m.isCoAdmin);
-      document.getElementById('edit-coadmin-row').style.display = isMainAdmin ? 'flex' : 'none';
-
-      const modal = document.getElementById('member-modal');
-      modal.classList.remove('hidden');
-      modal.classList.add('flex');
-    }
-
-    function closeMemberModal() {
-      const modal = document.getElementById('member-modal');
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    async function saveMemberModal(e) {
-      e.preventDefault();
-      const id = document.getElementById('edit-member-id').value;
-      const name = document.getElementById('edit-fullname').value.trim();
-      const uid = document.getElementById('edit-uid').value.trim();
-      const phone = document.getElementById('edit-phone').value.trim();
-      const password = document.getElementById('edit-password').value.trim();
-      const glory = Math.max(0, Number(document.getElementById('edit-glory').value) || 0);
-      const forceWarning = document.getElementById('edit-status-override').value;
-      const isMainAdmin = session && session.role === 'admin';
-      const isCoAdminInput = document.getElementById('edit-is-coadmin').checked;
-
-      let updatedMembers;
-      if (id) {
-        updatedMembers = state.members.map(m => {
-          if (m.id !== id) return m;
-          const isCoAdmin = isMainAdmin ? isCoAdminInput : Boolean(m.isCoAdmin);
-          return normalizeMember({
-            ...m,
-            name,
-            fullName: name,
-            uid,
-            phone,
-            password,
-            glory,
-            weeklyGlory: glory,
-            forceWarning,
-            statusOverride: forceWarning,
-            role: isCoAdmin ? 'coadmin' : 'member',
-            isCoAdmin
-          });
-        });
-        showToast(`Updated ${name}!`, 'success');
-      } else {
-        const isCoAdmin = isMainAdmin ? isCoAdminInput : false;
-        const newM = normalizeMember({
-          id: 'm_' + Date.now(),
-          name,
-          fullName: name,
-          uid,
-          phone,
-          password,
-          glory,
-          weeklyGlory: glory,
-          forceWarning,
-          role: isCoAdmin ? 'coadmin' : 'member',
-          isCoAdmin
-        });
-        updatedMembers = [...state.members, newM];
-        showToast(`Added ${name}!`, 'success');
-      }
-
-      closeMemberModal();
-      await patchCloudState({ members: updatedMembers });
-      refreshAllAdminViews();
-    }
-
-    function deleteMemberConfirm(memberId) {
-      const m = state.members.find(x => x.id === memberId);
-      if (!m) return;
-      openConfirm(
-        `Remove ${m.name}?`,
-        `Delete ${m.name} from ${getGuildName()}?`,
-        async () => {
-          const updatedMembers = state.members.filter(x => x.id !== memberId);
-          await patchCloudState({ members: updatedMembers });
-          refreshAllAdminViews();
-          showToast(`Removed ${m.name}.`, 'info');
-        }
-      );
-    }
-
-    // --- GUILD SETTINGS FORM ---
-    async function saveGuildSettingsForm(e) {
-      e.preventDefault();
-      const guildName = document.getElementById('setting-guild-name').value.trim() || 'R7 ARMY';
-      const gloryGoal = Math.max(100, Number(document.getElementById('setting-glory-goal').value) || 4000);
-      const announcementBanner = document.getElementById('setting-announcement-banner').value.trim();
-
-      await patchCloudState({
-        settings: { guildName, gloryGoal, announcementBanner }
-      });
-      refreshAllAdminViews();
-      showToast('Guild customization saved & live synced!', 'success');
-    }
-
-    // --- AI MESSAGE HELPER ---
-    function generateAiMessage(type) {
-      const date = document.getElementById('admin-att-date')?.value || getTodayDate();
-      const box = document.getElementById('ai-message-box');
-      const gName = getGuildName();
-      const goal = getGloryGoal().toLocaleString();
-
-      if (type === 'attendance') {
-        const dayAtt = state.attendance[date] || {};
-        const lines = state.members.map(m => {
-          const pre = state.preNotices.find(pl => pl.memberId === m.id && pl.date === date);
-          const rec = dayAtt[m.id] || (pre ? { status: pre.type || 'leave', reason: pre.reason } : { status: 'NOT MARKED', reason: '' });
-          const st = String(rec.status || '').toUpperCase();
-          const icon = st === 'PRESENT' ? '✅' : st === 'LATE' ? '⏰' : st === 'LEAVE' ? '📩' : st === 'ABSENT' ? '❌' : '⬜';
-          return `${icon} ${m.name} — ${st}${rec.reason ? ` (${rec.reason})` : ''}`;
-        });
-        box.value = `🔥 *${gName} — ATTENDANCE (${date})* 🔥\n\n${lines.length ? lines.join('\n') : 'No players yet.'}\n\n📌 Submit your Leave/Late reason early on the ${gName} app!`;
-      } else if (type === 'warning') {
-        const low = state.members.filter(m => getMemberSafety(m) !== 'SAFE');
-        const list = low.length
-          ? low.map(m => `⚠️ ${m.name} — ${(m.glory || 0).toLocaleString()} / ${goal} Glory`).join('\n')
-          : '🎉 All players are 🟢 SAFE!';
-        box.value = `⚠️ *${gName} — WEEKLY GLORY WARNING* ⚠️\n\n${list}\n\n🔥 Reach ${goal} Glory for 🟢 SAFE status!`;
-      } else {
-        const latestNote = state.notes[0]?.text || `Guild Wars tonight at 8:30 PM! Push ${goal} Weekly Glory!`;
-        box.value = `👑 *${gName} — ANNOUNCEMENT* 👑\n\n📢 ${latestNote}\n\n🔔 Turn on Alerts on the ${gName} app!`;
-      }
-      showToast('Message generated!', 'success');
-    }
-
-    function copyAiMessage() {
-      const box = document.getElementById('ai-message-box');
-      if (!box.value.trim()) generateAiMessage('attendance');
-      box.select();
-      document.execCommand('copy');
-      showToast('Copied to clipboard!', 'success');
-    }
-
-    // --- PASSWORD & BACKUP ---
-    async function changeAdminPassword(e) {
-      e.preventDefault();
-      if (!session || session.role !== 'admin') return;
-      const val = document.getElementById('new-admin-pass').value.trim();
-      if (!val) return;
-      document.getElementById('new-admin-pass').value = '';
-      await patchCloudState({ adminPassword: val, adminPass: val });
-      showToast('Main Admin password updated!', 'success');
-    }
-
-    function exportBackupJson() {
-      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `r7_army_backup_${getTodayDate()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-      showToast('Backup file downloaded!', 'success');
-    }
-
-    function importBackupJson(e) {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = async ev => {
-        try {
-          const parsed = JSON.parse(ev.target.result);
-          const restored = normalizeState(parsed, state);
-          await patchCloudState(restored);
-          refreshAllAdminViews();
-          showToast('Backup restored & synced!', 'success');
-        } catch (err) {
-          showToast('Invalid JSON backup file!', 'error');
-        }
-        e.target.value = '';
-      };
-      reader.readAsText(file);
-    }
-
-    // ===========================================================
-    // BOOTSTRAP APP (ZERO DATA LOSS + AUTO LOGIN)
-    // ===========================================================
-    window.addEventListener('DOMContentLoaded', async () => {
-      loadUiPrefs();
-      updateNotificationBellUI();
-      applyDynamicGuildSettingsUI();
-
-      const restoredEarly = restoreSavedSessionOnBoot();
-      await fetchCloudState(true);
-
-      if (!restoredEarly) {
-        restoreSavedSessionOnBoot();
-      } else {
-        rerenderActiveScreen();
-      }
-    });
-  </script>
-</body>
-</html>
+        const pct = Math.min(100, Math.round((glory
