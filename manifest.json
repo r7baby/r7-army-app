@@ -1,12 +1,14 @@
 {
+  "dir": "auto",
+  "display": "standalone",
   "name": "R7 ARMY Guild Hub",
   "short_name": "R7 ARMY",
-  "description": "R7 ARMY Free Fire Guild Attendance, Weekly Glory, Group Chat & Notifications App",
   "start_url": "/",
   "scope": "/",
-  "display": "standalone",
-  "background_color": "#090d16",
+  "lang": "en",
+  "description": "R7 ARMY Free Fire Guild Attendance, Weekly Glory, Group Chat & Notifications App",
   "theme_color": "#6366f1",
+  "background_color": "#090d16",
   "icons": [
     {
       "src": "https://cdn-icons-png.flaticon.com/192/8002/8002111.png",
